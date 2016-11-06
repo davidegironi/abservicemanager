@@ -2,34 +2,10 @@
 <root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 	<Services>
 		<Service>
-			<Type>Ser</Type>
-			<Name>ABFileCopierSer</Name>
-			<FilePath>c:\\AvioBrain\\Services\\ABFileCopierSer\\ABFileCopierSer.exe</FilePath>
-			<LogFilePath>c:\\AvioBrain\\Services\\ABFileCopierSer\\App.log</LogFilePath>
-		</Service>
-		<Service>
-			<Type>Ser</Type>
-			<Name>ABServiceControllerSer</Name>
-			<FilePath>c:\\AvioBrain\\Services\\ABServiceControllerSer\\ABServiceControllerSer.exe</FilePath>
-			<LogFilePath>c:\\AvioBrain\\Services\\ABServiceControllerSer\\App.log</LogFilePath>
-		</Service>
-		<Service>
-			<Type>Ser</Type>
-			<Name>ABLoggerSer</Name>
-			<FilePath>c:\\AvioBrain\\Services\\ABLoggerSer\\ABLoggerSer.exe</FilePath>
-			<LogFilePath>c:\\AvioBrain\\Services\\ABLoggerSer\\App.log</LogFilePath>
-		</Service>
-		<Service>
-			<Type>Ser</Type>
-			<Name>ABPermissionsLDAPSyncSer</Name>
-			<FilePath>c:\\AvioBrain\\Services\\ABPermissionsLDAPSyncSer\\ABPermissionsLDAPSyncSer.exe</FilePath>
-			<LogFilePath>c:\\AvioBrain\\Services\\ABPermissionsLDAPSyncSer\\App.log</LogFilePath>
-		</Service>
-		<Service>
-			<Type>App</Type>
-			<Name>ABServiceManager</Name>
-			<FilePath></FilePath>
-			<LogFilePath></LogFilePath>
+			<Type>Ser|App</Type>
+			<Name>Name</Name>
+			<FilePath>FilePath</FilePath>
+			<LogFilePath>LogFilePath(optional)</LogFilePath>
 		</Service>
 	</Services>
 </root>
