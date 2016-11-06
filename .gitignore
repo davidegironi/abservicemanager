@@ -199,4 +199,4 @@ _DevTools/TestResult.xml
 App.*.config
 
 # Other
-TestFiles/ServicesList.xml
+*TestFiles/ServicesList.xml
