@@ -68,7 +68,6 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Content Include="TestServicesList.xml" />
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
@@ -104,7 +103,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>if exist "$(ProjectDir)TestServicesList.xml" xcopy "$(ProjectDir)TestServicesList.xml" "$(TargetDir)/ServicesList.xml" /v /y</PostBuildEvent>
+    <PostBuildEvent>if exist "$(ProjectDir)ServicesList.Debug.xml" xcopy "$(ProjectDir)ServicesList.Debug.xml" "$(TargetDir)ServicesList.xml" /v /y</PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
