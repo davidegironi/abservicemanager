@@ -5,18 +5,18 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Service.Manager.Objects;
+using AB.Utils.Data;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Security.Principal;
 using System.ServiceProcess;
 using System.Windows.Forms;
-using AB.Utils.Data;
-using AB.Service.Manager.Objects;
-using System.IO;
 using System.Xml.Serialization;
 
 namespace AB.Service.Manager
@@ -149,14 +149,16 @@ namespace AB.Service.Manager
         private void RefreshDataView(object sender, EventArgs e)
         {
             //refresh variables
-            foreach(Services service in _services)
+            foreach (Services service in _services)
             {
                 service.Status = GetServiceStatusToString(service);
                 service.MemoryUsage = GetServiceMemoryUsage(service);
             }
 
             //update datasource
+            int scrollPosition = dataGridView_main.FirstDisplayedScrollingRowIndex;
             servicesBindingSource.DataSource = ABDataUtils.ToDataTable<Services>(_services);
+            dataGridView_main.FirstDisplayedScrollingRowIndex = scrollPosition;
         }
 
         private int _services_id = -1;
@@ -326,7 +328,7 @@ namespace AB.Service.Manager
             catch { }
             return isservice;
         }
-        
+
         /// <summary>
         /// start / stop a service
         /// </summary>
@@ -383,7 +385,7 @@ namespace AB.Service.Manager
             switch (service.Type)
             {
                 case (int)ServiceType.Service:
-                    if(IsService(service.Name))
+                    if (IsService(service.Name))
                     {
                         Nullable<ServiceControllerStatus> current_ServiceStatus = GetServiceStatus(service.Name);
                         if (current_ServiceStatus != null)
