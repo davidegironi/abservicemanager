@@ -48,6 +48,12 @@ namespace AB.Service.Manager
 
             _servicesListFilename = ConfigurationManager.AppSettings["ServicesListFilename"];
             _logViewerBin = ConfigurationManager.AppSettings["LogViewerBin"];
+
+            if (!Convert.ToBoolean(ConfigurationManager.AppSettings["InstallUninstallEnabled"]))
+            {
+                button_install.Enabled = false;
+                button_uninstall.Enabled = false;
+            }
         }
 
         /// <summary>
