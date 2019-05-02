@@ -21,5 +21,7 @@ namespace AB.Service.Manager.Objects
         public string FilePath { get; set; }
         [XmlElement("LogFilePath")]
         public string LogFilePath { get; set; }
+        [XmlElement("SoftStopCommand")]
+        public int SoftStopCommand { get; set; }
     }
 }

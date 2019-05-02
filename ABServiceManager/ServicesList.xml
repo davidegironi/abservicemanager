@@ -6,6 +6,7 @@
 			<Name>Name</Name>
 			<FilePath>FilePath</FilePath>
 			<LogFilePath>LogFilePath(optional)</LogFilePath>
+			<SoftStopCommand>0</SoftStopCommand>
 		</Service>
 	</Services>
 </root>

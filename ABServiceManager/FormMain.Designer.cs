@@ -41,6 +41,7 @@
             this.servicesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.button_softstop = new System.Windows.Forms.Button();
             this.button_uninstall = new System.Windows.Forms.Button();
             this.button_install = new System.Windows.Forms.Button();
             this.button_viewlog = new System.Windows.Forms.Button();
@@ -57,7 +58,7 @@
             // 
             this.statusStrip_main.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripStatusLabel_version});
-            this.statusStrip_main.Location = new System.Drawing.Point(0, 240);
+            this.statusStrip_main.Location = new System.Drawing.Point(0, 239);
             this.statusStrip_main.Name = "statusStrip_main";
             this.statusStrip_main.Size = new System.Drawing.Size(484, 22);
             this.statusStrip_main.TabIndex = 0;
@@ -93,12 +94,11 @@
             this.dataGridView_main.DataSource = this.servicesBindingSource;
             this.dataGridView_main.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView_main.Location = new System.Drawing.Point(0, 0);
-            this.dataGridView_main.MultiSelect = false;
             this.dataGridView_main.Name = "dataGridView_main";
             this.dataGridView_main.ReadOnly = true;
             this.dataGridView_main.RowHeadersVisible = false;
             this.dataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView_main.Size = new System.Drawing.Size(484, 177);
+            this.dataGridView_main.Size = new System.Drawing.Size(484, 176);
             this.dataGridView_main.TabIndex = 1;
             // 
             // servicesnameDataGridViewTextBoxColumn
@@ -138,21 +138,32 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(484, 177);
+            this.panel1.Size = new System.Drawing.Size(484, 176);
             this.panel1.TabIndex = 2;
             // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.button_softstop);
             this.panel2.Controls.Add(this.button_uninstall);
             this.panel2.Controls.Add(this.button_install);
             this.panel2.Controls.Add(this.button_viewlog);
             this.panel2.Controls.Add(this.button_stop);
             this.panel2.Controls.Add(this.button_start);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel2.Location = new System.Drawing.Point(0, 177);
+            this.panel2.Location = new System.Drawing.Point(0, 176);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(484, 63);
             this.panel2.TabIndex = 3;
+            // 
+            // button_softstop
+            // 
+            this.button_softstop.Location = new System.Drawing.Point(174, 6);
+            this.button_softstop.Name = "button_softstop";
+            this.button_softstop.Size = new System.Drawing.Size(75, 23);
+            this.button_softstop.TabIndex = 5;
+            this.button_softstop.Text = "Soft Stop";
+            this.button_softstop.UseVisualStyleBackColor = true;
+            this.button_softstop.Click += new System.EventHandler(this.button_softstop_Click);
             // 
             // button_uninstall
             // 
@@ -176,6 +187,7 @@
             // 
             // button_viewlog
             // 
+            this.button_viewlog.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.button_viewlog.Location = new System.Drawing.Point(397, 6);
             this.button_viewlog.Name = "button_viewlog";
             this.button_viewlog.Size = new System.Drawing.Size(75, 23);
@@ -208,13 +220,11 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(484, 262);
+            this.ClientSize = new System.Drawing.Size(484, 261);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.statusStrip_main);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(500, 300);
             this.MinimumSize = new System.Drawing.Size(500, 300);
             this.Name = "FormMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -249,6 +259,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn servicesnameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn servicesstatusDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn servicesmemoryusageDataGridViewTextBoxColumn;
+        private System.Windows.Forms.Button button_softstop;
     }
 }
 

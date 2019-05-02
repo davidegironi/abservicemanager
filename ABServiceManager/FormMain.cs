@@ -37,6 +37,12 @@ namespace AB.Service.Manager
         private readonly string _servicesListFilename = "";
         private readonly string _logViewerBin = "";
 
+        //services selected
+        private int[] _services_ids = new int[] { };
+
+        //check if datagrid is reloading
+        private bool _isDataGridReloading = false;
+
         /// <summary>
         /// form constructor
         /// </summary>
@@ -103,7 +109,8 @@ namespace AB.Service.Manager
                         Type = services_type,
                         Name = service.Name,
                         Filepath = (service.FilePath != null ? service.FilePath : ""),
-                        LogFilepath = (service.LogFilePath != null ? service.LogFilePath : "")
+                        LogFilepath = (service.LogFilePath != null ? service.LogFilePath : ""),
+                        SoftStopCommand = service.SoftStopCommand
                     }});
                 }
                 servicesBindingSource.DataSource = ABDataUtils.ToDataTable<Services>(_services);
@@ -154,6 +161,8 @@ namespace AB.Service.Manager
         /// <param name="e"></param>
         private void RefreshDataView(object sender, EventArgs e)
         {
+            _isDataGridReloading = true;
+
             //refresh variables
             foreach (Services service in _services)
             {
@@ -162,12 +171,20 @@ namespace AB.Service.Manager
             }
 
             //update datasource
+            int[] selectedRowsIndexes = new int[] { };
+            foreach (DataGridViewRow row in dataGridView_main.SelectedRows)
+                selectedRowsIndexes = selectedRowsIndexes.Concat(new int[] { row.Index }).ToArray();
             int scrollPosition = dataGridView_main.FirstDisplayedScrollingRowIndex;
             servicesBindingSource.DataSource = ABDataUtils.ToDataTable<Services>(_services);
             dataGridView_main.FirstDisplayedScrollingRowIndex = scrollPosition;
+            foreach (int selectedRowsIndex in selectedRowsIndexes)
+                dataGridView_main.Rows[selectedRowsIndex].Selected = true;
+
+            _isDataGridReloading = false;
+
+            servicesBindingSource_CurrentChanged(sender, e);
         }
 
-        private int _services_id = -1;
         /// <summary>
         /// main binding source handler
         /// </summary>
@@ -175,13 +192,21 @@ namespace AB.Service.Manager
         /// <param name="e"></param>
         private void servicesBindingSource_CurrentChanged(object sender, EventArgs e)
         {
-            _services_id = -1;
+            if (_isDataGridReloading)
+                return;
 
-            try
+            _services_ids = new int[] { };
+            if (dataGridView_main.SelectedRows.Count >= 1)
             {
-                _services_id = (((DataRowView)servicesBindingSource.Current).Row).Field<int>("services_id");
+                foreach (DataGridViewRow row in dataGridView_main.SelectedRows)
+                {
+                    try
+                    {
+                        _services_ids = _services_ids.Concat(new int[] { _services.FirstOrDefault(r => r.Name == row.Cells["servicesnameDataGridViewTextBoxColumn"].Value.ToString()).services_id }).ToArray();
+                    }
+                    catch { }
+                }
             }
-            catch { }
         }
 
         /// <summary>
@@ -191,8 +216,9 @@ namespace AB.Service.Manager
         /// <param name="e"></param>
         private void button_start_Click(object sender, EventArgs e)
         {
-            if (_services_id != -1)
+            foreach (int _services_id in _services_ids)
             {
+                bool dobreak = false;
                 if (IsService(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name))
                 {
                     Nullable<ServiceControllerStatus> current_ServiceStatus = GetServiceStatus(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name);
@@ -200,14 +226,17 @@ namespace AB.Service.Manager
                     {
                         if (!SetServiceStatus(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name, ServiceActions.Start))
                         {
-                            MessageBox.Show("Error starting service", "Alert", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            MessageBox.Show(String.Format("Error starting service {0}", _services.Where(r => r.services_id == _services_id).FirstOrDefault().Name), "Alert", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            dobreak = true;
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Service already starting", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show(String.Format("Service {0} already starting", _services.Where(r => r.services_id == _services_id).FirstOrDefault().Name), "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
+                if (dobreak)
+                    break;
             }
         }
 
@@ -218,8 +247,9 @@ namespace AB.Service.Manager
         /// <param name="e"></param>
         private void button_stop_Click(object sender, EventArgs e)
         {
-            if (_services_id != -1)
+            foreach (int _services_id in _services_ids)
             {
+                bool dobreak = false;
                 if (IsService(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name))
                 {
                     Nullable<ServiceControllerStatus> current_ServiceStatus = GetServiceStatus(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name);
@@ -227,14 +257,60 @@ namespace AB.Service.Manager
                     {
                         if (!SetServiceStatus(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name, ServiceActions.Stop))
                         {
-                            MessageBox.Show("Error stopping service", "Alert", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            MessageBox.Show(String.Format("Error stopping service {0}", _services.Where(r => r.services_id == _services_id).FirstOrDefault().Name), "Alert", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            dobreak = true;
                         }
                     }
                     else
                     {
-                        MessageBox.Show("Service already stopping", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show(String.Format("Service already stopping", _services.Where(r => r.services_id == _services_id).FirstOrDefault().Name), "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
+                if (dobreak)
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Soft stop click
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void button_softstop_Click(object sender, EventArgs e)
+        {
+            foreach (int _services_id in _services_ids)
+            {
+                bool dobreak = false;
+                if (IsService(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name))
+                {
+                    Nullable<ServiceControllerStatus> current_ServiceStatus = GetServiceStatus(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name);
+                    if (current_ServiceStatus.Equals(ServiceControllerStatus.Running))
+                    {
+                        if (_services.Where(r => r.services_id == _services_id).FirstOrDefault().SoftStopCommand != 0)
+                        {
+                            ServiceController serviceController = new ServiceController(_services.Where(r => r.services_id == _services_id).FirstOrDefault().Name);
+                            try
+                            {
+                                serviceController.ExecuteCommand(_services.Where(r => r.services_id == _services_id).FirstOrDefault().SoftStopCommand);
+                            }
+                            catch
+                            {
+                                MessageBox.Show(String.Format("Exception happened sending the Soft Stop command on service {0}", _services.Where(r => r.services_id == _services_id).FirstOrDefault().Name), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                dobreak = true;
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show(String.Format("Soft stop is disabled for service {0}", _services.Where(r => r.services_id == _services_id).FirstOrDefault().Name), "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show(String.Format("Service already stopping {0}", _services.Where(r => r.services_id == _services_id).FirstOrDefault().Name), "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+                if (dobreak)
+                    break;
             }
         }
 
@@ -245,7 +321,13 @@ namespace AB.Service.Manager
         /// <param name="e"></param>
         private void button_install_Click(object sender, EventArgs e)
         {
-            if (_services_id != -1)
+            if (_services_ids.Count() > 1)
+            {
+                MessageBox.Show("No multiple selection allowed for this operation.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            foreach (int _services_id in _services_ids)
             {
                 if (_services.Where(r => r.services_id == _services_id).FirstOrDefault().Type == (int)ServiceType.Service)
                 {
@@ -272,7 +354,13 @@ namespace AB.Service.Manager
         /// <param name="e"></param>
         private void button_uninstall_Click(object sender, EventArgs e)
         {
-            if (_services_id != -1)
+            if (_services_ids.Count() > 1)
+            {
+                MessageBox.Show("No multiple selection allowed for this operation.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            foreach (int _services_id in _services_ids)
             {
                 if (_services.Where(r => r.services_id == _services_id).FirstOrDefault().Type == (int)ServiceType.Service)
                 {
@@ -299,7 +387,13 @@ namespace AB.Service.Manager
         /// <param name="e"></param>
         private void button_viewlog_Click(object sender, EventArgs e)
         {
-            if (_services_id != -1)
+            if (_services_ids.Count() > 1)
+            {
+                MessageBox.Show("No multiple selection allowed for this operation.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            foreach (int _services_id in _services_ids)
             {
                 if (_services.Where(r => r.services_id == _services_id).FirstOrDefault().LogFilepath.CompareTo("") != 0)
                 {
