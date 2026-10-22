@@ -517,7 +517,8 @@ namespace AB.Service.Manager
             try
             {
                 Process p = Process.GetProcessesByName(service.Name).FirstOrDefault();
-                memoryusage = String.Format("{0:N0}", p.WorkingSet64 / 1024) + " KB";
+                if (p != null)
+                    memoryusage = String.Format("{0:N0}", p.WorkingSet64 / 1024) + " KB";
             }
             catch { }
 
