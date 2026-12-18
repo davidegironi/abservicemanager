@@ -1,7 +1,7 @@
 About
 ===
 
-**ABServiceManager** is a UI app to manage installed services.
+**ABServiceManager** is a Windows Forms tool for monitoring, starting, stopping, and managing configured services.
 
 ## Development
 
