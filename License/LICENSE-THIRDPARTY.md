@@ -5,33 +5,37 @@ This is an inventory aid, not a legal review or a check for newer package versio
 NuGet license metadata is a starting point only. Confirm applicable license and NOTICE obligations before distribution.
 Existing license text files under `License/Third-Party` are not modified by this script.
 
-Projects scanned: 1. Package/version entries: 22.
+Projects scanned: 1. Package/version entries: 26.
 Package inventory fallback: restored project.assets.json was used for ABServiceManager.csproj because dotnet list package could not read those projects.
 
 | Package | Version | Dependency type | Target framework(s) | Project(s) | NuGet license metadata | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| AvioBrain.UtilsData | 1.1.32417.1 | Direct | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABServiceManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| Microsoft.NETCore.Platforms | 3.1.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Win32.Registry | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| Microsoft.Win32.SystemEvents | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| AvioBrain.UtilsData | 1.1.32418.1 | Direct | .NETCoreApp,Version=v3.1, .NETFramework,Version=v4.7.2, net8.0-windows7.0 | ABServiceManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| Microsoft.NETCore.Platforms | 3.1.0 | Transitive | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Win32.Registry | 4.7.0 | Transitive | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Win32.Registry | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| Microsoft.Win32.SystemEvents | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 | runtime.native.System.Data.SqlClient.sni | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 | runtime.win-arm64.runtime.native.System.Data.SqlClient.sni | 4.4.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | Not found in local NuGet metadata | Manual review required |
 | runtime.win-x64.runtime.native.System.Data.SqlClient.sni | 4.4.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | Not found in local NuGet metadata | Manual review required |
 | runtime.win-x86.runtime.native.System.Data.SqlClient.sni | 4.4.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | Not found in local NuGet metadata | Manual review required |
-| System.Configuration.ConfigurationManager | 4.7.0 | Direct | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Configuration.ConfigurationManager | 8.0.0 | Direct | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Configuration.ConfigurationManager | 6.0.1 | Direct | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Configuration.ConfigurationManager | 8.0.1 | Direct | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Data.SqlClient | 4.8.6 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Diagnostics.EventLog | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Diagnostics.EventLog | 8.0.0 | Transitive | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Drawing.Common | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Security.AccessControl | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Security.Cryptography.ProtectedData | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Diagnostics.EventLog | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Diagnostics.EventLog | 8.0.1 | Transitive | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Drawing.Common | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Memory | 4.5.4 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
+| System.Security.AccessControl | 4.7.0 | Transitive | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Security.AccessControl | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Security.Cryptography.ProtectedData | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 | System.Security.Cryptography.ProtectedData | 8.0.0 | Transitive | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Security.Permissions | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Security.Principal.Windows | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1, net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.ServiceProcess.ServiceController | 4.7.0 | Direct | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Security.Permissions | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Security.Principal.Windows | 4.7.0 | Transitive | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Security.Principal.Windows | 5.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.ServiceProcess.ServiceController | 6.0.0 | Direct | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 | System.ServiceProcess.ServiceController | 8.0.0 | Direct | net8.0-windows7.0 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
-| System.Windows.Extensions | 4.7.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
+| System.Windows.Extensions | 6.0.0 | Transitive | .NETCoreApp,Version=v3.1 | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 
 ## Existing bundled license text files
 
