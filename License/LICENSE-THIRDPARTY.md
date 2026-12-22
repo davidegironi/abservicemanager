@@ -9,7 +9,7 @@ Projects scanned: 1. Package/version entries: 26.
 
 | Package | Version | Dependency type | Target framework(s) | Project(s) | NuGet license metadata | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| AvioBrain.UtilsData | 1.1.32421.1 | Direct | net472, net8.0-windows, netcoreapp3.1-windows | ABServiceManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.UtilsData | 1.1.32422.1 | Direct | net472, net8.0-windows, netcoreapp3.1-windows | ABServiceManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | Microsoft.NETCore.Platforms | 3.1.0 | Transitive | net8.0-windows | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Win32.Registry | 4.7.0 | Transitive | net8.0-windows | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Win32.Registry | 5.0.0 | Transitive | netcoreapp3.1-windows | ABServiceManager.csproj | MIT | NuGet expression; verify package terms |
