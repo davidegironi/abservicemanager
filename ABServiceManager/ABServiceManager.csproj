@@ -5,10 +5,10 @@
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>ABServiceManager</AssemblyName>
-    <Version>1.1.32422.1</Version>
-    <AssemblyVersion>1.1.32422.1</AssemblyVersion>
-    <FileVersion>1.1.32422.1</FileVersion>
-    <PackageVersion>1.1.32422.1</PackageVersion>
+    <Version>1.1.32423.1</Version>
+    <AssemblyVersion>1.1.32423.1</AssemblyVersion>
+    <FileVersion>1.1.32423.1</FileVersion>
+    <PackageVersion>1.1.32423.1</PackageVersion>
     <ApplicationIcon>ico_ser.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
@@ -60,7 +60,7 @@
     <Content Include="ico_ser.ico" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.UtilsData" Version="1.1.32422.1" />
+    <PackageReference Include="AvioBrain.UtilsData" Version="1.1.32423.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1-windows'">
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.1" />
